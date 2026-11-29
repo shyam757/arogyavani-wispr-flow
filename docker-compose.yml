@@ -1,0 +1,17 @@
+services:
+  arogyavani:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: arogyavani
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - HOSTNAME=0.0.0.0
+      - PORT=3000
+      - NEXT_PUBLIC_APP_NAME=${NEXT_PUBLIC_APP_NAME:-ArogyaVani}
+      - WISPR_FLOW_API_KEY=${WISPR_FLOW_API_KEY:-}
+      - WISPR_FLOW_API_URL=${WISPR_FLOW_API_URL:-https://platform-api.wisprflow.ai/api/v1/dash/api}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    restart: unless-stopped

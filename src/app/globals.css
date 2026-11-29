@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+/* Default Mode: Utilitarian Clinical Paper Light Theme (Simple.org / Swiss OP Chart) */
+:root {
+  color-scheme: light;
+  --bg-canvas: #f5f4f0;
+  --bg-rail: #ffffff;
+  --bg-sheet: #ffffff;
+  --bg-well: #faf9f6;
+  --bg-subtle: #f5f4f0;
+  --bg-hover: #efece6;
+  --border-hairline: #dcdad2;
+  --border-active: #b5b1a6;
+  --ink-primary: #111315;
+  --ink-secondary: #525860;
+  --ink-muted: #858c94;
+  --accent-primary: #0d4f3b;
+  --accent-primary-hover: #093b2c;
+  --accent-on-primary: #ffffff;
+  --routine-bg: #ecfdf3;
+  --routine-border: #abefc6;
+  --routine-text: #0d4f3b;
+  --routine-dot: #0d4f3b;
+  --urgent-bg: #fef3f2;
+  --urgent-border: #fecdca;
+  --urgent-text: #b42318;
+  --urgent-accent: #b42318;
+  --caution-bg: #fffaeb;
+  --caution-border: #fedf89;
+  --caution-text: #b54708;
+  --caution-accent: #b54708;
+  --chip-active-bg: #111315;
+  --chip-active-border: #111315;
+  --chip-active-text: #ffffff;
+}
+
+/* Dark Mode: Utilitarian Graphite Patient-Monitor Theme */
+html.dark {
+  color-scheme: dark;
+  --bg-canvas: #0b0d10;
+  --bg-rail: #101318;
+  --bg-sheet: #151920;
+  --bg-well: #0d1014;
+  --bg-subtle: #101318;
+  --bg-hover: #1c222b;
+  --border-hairline: #242b35;
+  --border-active: #364150;
+  --ink-primary: #f0f3f6;
+  --ink-secondary: #9aa3ae;
+  --ink-muted: #646e7a;
+  --accent-primary: #0e7a57;
+  --accent-primary-hover: #119268;
+  --accent-on-primary: #f0f3f6;
+  --routine-bg: #09261e;
+  --routine-border: #134e3a;
+  --routine-text: #34d399;
+  --routine-dot: #34d399;
+  --urgent-bg: #281114;
+  --urgent-border: #692026;
+  --urgent-text: #fca5a5;
+  --urgent-accent: #f04438;
+  --caution-bg: #271b09;
+  --caution-border: #634210;
+  --caution-text: #fcd34d;
+  --caution-accent: #f59e0b;
+  --chip-active-bg: #1c222b;
+  --chip-active-border: #364150;
+  --chip-active-text: #f0f3f6;
+}
+
+html {
+  background-color: var(--bg-canvas);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Inter",
+    "Noto Sans Malayalam",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.clinical-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "zero" 0;
+}
+
+*:focus-visible {
+  outline: 1.5px solid var(--accent-primary);
+  outline-offset: 1px;
+}
