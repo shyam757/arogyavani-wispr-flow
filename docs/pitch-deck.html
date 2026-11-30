@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280, initial-scale=1.0" />
+  <title>ArogyaVani — Round 2 Pitch Deck (Scaler × Wispr Flow Hackathon)</title>
+  <style>
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    :root {
+      --cover-bg: #111315;
+      --cover-surface: #171A1E;
+      --cover-border: #2A3038;
+      --cover-ink: #F0F3F6;
+      --cover-muted: #9BA3AE;
+      --cover-emerald: #34D399;
+
+      --paper-bg: #FAF9F5;
+      --sheet-bg: #FFFFFF;
+      --well-bg: #F3F1EA;
+      --ink-primary: #111315;
+      --ink-body: #4A525D;
+      --ink-muted: #6E7681;
+      --border-rule: #D8D5CC;
+
+      --pine: #0D4F3B;
+      --pine-tint: #EDF5F2;
+      --pine-border: #B7D4CA;
+
+      --brick: #B42318;
+      --brick-tint: #FEF3F2;
+      --brick-border: #F2B8B5;
+
+      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Nirmala UI", "Noto Sans Malayalam", sans-serif;
+      --font-serif: Georgia, "Times New Roman", "Nirmala UI", serif;
+      --font-mono: Consolas, "SFMono-Regular", Menlo, Monaco, monospace;
+    }
+
+    html, body {
+      width: 1280px;
+      font-family: var(--font-sans);
+      color: var(--ink-primary);
+      background: var(--paper-bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media screen {
+      html, body {
+        width: 100%;
+        background: #1E2227;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 28px 0;
+        gap: 28px;
+      }
+      .slide {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 40px 54px 34px 54px;
+      background: var(--paper-bg);
+      color: var(--ink-primary);
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .slide:last-child {
+      break-after: auto;
+      page-break-after: auto;
+    }
+
+    /* ---------------- SLIDE 1: COVER ---------------- */
+    .slide-cover {
+      background: var(--cover-bg);
+      color: var(--cover-ink);
+      padding: 46px 58px 42px 58px;
+    }
+
+    .cover-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--cover-border);
+    }
+
+    .cover-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cover-emerald);
+    }
+
+    .cover-doc-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      color: var(--cover-muted);
+    }
+
+    .cover-hero {
+      margin-top: 22px;
+      margin-bottom: 18px;
+    }
+
+    .cover-title {
+      font-family: var(--font-serif);
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--cover-ink);
+    }
+
+    .cover-title-ml {
+      font-family: var(--font-sans);
+      font-size: 38px;
+      font-weight: 500;
+      color: var(--cover-emerald);
+      margin-left: 10px;
+    }
+
+    .cover-subtitle {
+      margin-top: 18px;
+      max-width: 1040px;
+      font-size: 21px;
+      font-weight: 400;
+      line-height: 1.42;
+      color: #D2D8E0;
+    }
+
+    .cover-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .cover-pillar {
+      background: var(--cover-surface);
+      border: 1px solid var(--cover-border);
+      padding: 16px 18px;
+    }
+
+    .cover-pillar-metric {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--cover-emerald);
+      margin-bottom: 6px;
+    }
+
+    .cover-pillar-text {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--cover-muted);
+    }
+
+    .cover-meta-bar {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr 1.15fr;
+      border: 1px solid var(--cover-border);
+      background: var(--cover-surface);
+    }
+
+    .cover-meta-cell {
+      padding: 15px 18px;
+      border-right: 1px solid var(--cover-border);
+    }
+
+    .cover-meta-cell:last-child {
+      border-right: none;
+    }
+
+    .cover-meta-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cover-muted);
+      margin-bottom: 5px;
+    }
+
+    .cover-meta-value {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cover-ink);
+      word-break: break-all;
+    }
+
+    .cover-meta-value a {
+      color: var(--cover-emerald);
+      text-decoration: none;
+    }
+
+    .cover-meta-sub {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      color: var(--cover-muted);
+      margin-top: 3px;
+    }
+
+    /* ---------------- READING SLIDES SHARED CHROME ---------------- */
+    .slide-header {
+      padding-bottom: 13px;
+      border-bottom: 2px solid var(--pine);
+      margin-bottom: 18px;
+    }
+
+    .slide-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+
+    .section-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--pine);
+    }
+
+    .slide-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .slide-title {
+      font-family: var(--font-serif);
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .slide-footer {
+      padding-top: 10px;
+      border-top: 1px solid var(--border-rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      margin-top: 12px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .strike {
+      text-decoration: line-through;
+      color: var(--brick);
+    }
+
+    /* ---------------- SLIDE 2: PROBLEM & SOLUTION ---------------- */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.06fr;
+      gap: 22px;
+      flex: 1;
+    }
+
+    .clinical-card {
+      background: var(--sheet-bg);
+      border: 1px solid var(--border-rule);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-header-pine {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--pine);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-rule);
+      margin-bottom: 12px;
+    }
+
+    .card-header-brick {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--brick);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-rule);
+      margin-bottom: 12px;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 13.5px;
+      line-height: 1.46;
+      color: var(--ink-body);
+    }
+
+    .bullet-list li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--pine);
+      font-size: 12px;
+    }
+
+    .bullet-list li strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .callout-brick {
+      margin-top: 12px;
+      background: var(--brick-tint);
+      border: 1px solid var(--brick-border);
+      border-left: 4px solid var(--brick);
+      padding: 12px 14px;
+    }
+
+    .callout-brick-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brick);
+      margin-bottom: 4px;
+    }
+
+    .callout-brick p {
+      font-size: 12.8px;
+      line-height: 1.44;
+      color: var(--ink-primary);
+    }
+
+    .utterance-box {
+      background: var(--pine-tint);
+      border: 1px solid var(--pine-border);
+      border-left: 4px solid var(--pine);
+      padding: 11px 14px;
+      margin: 10px 0;
+    }
+
+    .utterance-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--pine);
+      margin-bottom: 4px;
+    }
+
+    .utterance-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--ink-primary);
+    }
+
+    .slot-mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 10px 0;
+      font-size: 12px;
+    }
+
+    .slot-mini-table th,
+    .slot-mini-table td {
+      border: 1px solid var(--border-rule);
+      padding: 6px 9px;
+      text-align: left;
+    }
+
+    .slot-mini-table th {
+      background: var(--well-bg);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    .slot-mini-table td {
+      color: var(--ink-primary);
+      background: var(--sheet-bg);
+    }
+
+    /* ---------------- TABLES (SLIDES 3 & 5) ---------------- */
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--sheet-bg);
+      border: 1px solid var(--border-rule);
+    }
+
+    .matrix-table thead th {
+      background: var(--pine);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 9px 12px;
+      text-align: left;
+      border-right: 1px solid #216650;
+    }
+
+    .matrix-table thead th:last-child {
+      border-right: none;
+    }
+
+    .matrix-table tbody td {
+      border-top: 1px solid var(--border-rule);
+      border-right: 1px solid var(--border-rule);
+      padding: 11px 13px;
+      vertical-align: top;
+      font-size: 12.8px;
+      line-height: 1.43;
+      color: var(--ink-body);
+    }
+
+    .matrix-table tbody td:last-child {
+      border-right: none;
+    }
+
+    .matrix-table tbody tr:nth-child(even) td {
+      background: #FCFBF8;
+    }
+
+    .tier-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--pine);
+      background: var(--pine-tint);
+      border: 1px solid var(--pine-border);
+      padding: 2px 6px;
+      margin-bottom: 5px;
+    }
+
+    .cell-title {
+      font-size: 13.8px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.3;
+    }
+
+    .impact-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border-rule);
+      background: var(--sheet-bg);
+    }
+
+    .impact-cell {
+      padding: 11px 14px;
+      border-right: 1px solid var(--border-rule);
+    }
+
+    .impact-cell:last-child {
+      border-right: none;
+    }
+
+    .impact-num {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--pine);
+    }
+
+    .impact-caption {
+      font-size: 11.8px;
+      color: var(--ink-body);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    /* ---------------- SLIDE 4: 4-COLUMN ARCHITECTURE ---------------- */
+    .four-col-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      flex: 1;
+    }
+
+    .arch-col {
+      background: var(--sheet-bg);
+      border: 1px solid var(--border-rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .arch-col-guardrail {
+      border-color: var(--brick-border);
+    }
+
+    .arch-col-head {
+      background: var(--pine);
+      color: #FFFFFF;
+      padding: 10px 13px;
+    }
+
+    .arch-col-guardrail .arch-col-head {
+      background: var(--brick);
+    }
+
+    .arch-step {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.88;
+      margin-bottom: 3px;
+    }
+
+    .arch-title {
+      font-size: 13.8px;
+      font-weight: 700;
+      line-height: 1.28;
+    }
+
+    .arch-body {
+      padding: 13px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.4px;
+      line-height: 1.43;
+      color: var(--ink-body);
+    }
+
+    .code-mapping-box {
+      background: var(--well-bg);
+      border: 1px solid var(--border-rule);
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--ink-primary);
+    }
+
+    .guardrail-box {
+      background: var(--brick-tint);
+      border: 1px solid var(--brick-border);
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.48;
+      color: var(--brick);
+    }
+
+    .why-generic-fails {
+      background: var(--well-bg);
+      border: 1px solid var(--border-rule);
+      border-left: 4px solid var(--pine);
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: var(--ink-primary);
+      line-height: 1.4;
+    }
+
+    /* ---------------- SLIDE 6: 3-PHASE LAUNCH PLAN ---------------- */
+    .three-phase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      flex: 1;
+    }
+
+    .phase-card {
+      background: var(--sheet-bg);
+      border: 1px solid var(--border-rule);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phase-top {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-rule);
+      background: var(--well-bg);
+    }
+
+    .phase-window {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--pine);
+      margin-bottom: 4px;
+    }
+
+    .phase-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.3;
+    }
+
+    .phase-scale {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--brick);
+      margin-top: 3px;
+    }
+
+    .phase-content {
+      padding: 14px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .day1-wedge-banner {
+      background: var(--pine-tint);
+      border: 1px solid var(--pine-border);
+      border-left: 4px solid var(--pine);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .day1-wedge-banner p {
+      font-size: 12.8px;
+      line-height: 1.43;
+      color: var(--ink-primary);
+    }
+
+    .day1-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--pine);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE 1: COVER & VERIFICATION LINKS                                   -->
+  <!-- ===================================================================== -->
+  <section class="slide slide-cover">
+    <header class="cover-top">
+      <div class="cover-kicker">
+        SCALER × WISPR FLOW "INDIA RUNS ON VOICE" HACKATHON · TRACK 02: HEALTHCARE
+      </div>
+      <div class="cover-doc-tag">ROUND 2 TECHNICAL &amp; PRODUCT BRIEF · 6 SLIDES</div>
+    </header>
+
+    <div class="cover-hero">
+      <h1 class="cover-title">
+        ArogyaVani <span class="cover-title-ml">(ആരോഗ്യവാണി)</span>
+      </h1>
+      <p class="cover-subtitle">
+        Voice-First Malayalam–English Doorstep Clinical Intake, Physiological Safety Guardrails &amp; Triage for Frontline ASHA and Palliative Care Workers
+      </p>
+
+      <div class="cover-pillars">
+        <div class="cover-pillar">
+          <div class="cover-pillar-metric">12s vs. 3 Min / House</div>
+          <div class="cover-pillar-text">
+            One code-switched Malayalam–English ("Manglish") voice note extracts 6 structured clinical slots and eliminates 90–120 minutes of nightly paper-notebook re-typing.
+          </div>
+        </div>
+        <div class="cover-pillar">
+          <div class="cover-pillar-metric">Hard Bounds Lock + Readback</div>
+          <div class="cover-pillar-text">
+            Blocks ASR dropped-digit errors ("sugar 24"), resolves mid-sentence "alla" corrections, and speaks back records in English + Malayalam (Indian female voice).
+          </div>
+        </div>
+        <div class="cover-pillar">
+          <div class="cover-pillar-metric">Rs. 0 Local NLP Engine</div>
+          <div class="cover-pillar-text">
+            Deterministic in-process TypeScript clinical parser + NPCDCS triage runs with zero mandatory API keys, offline rural ward queuing, and Shaili CSV/JSON export.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="cover-meta-bar">
+      <div class="cover-meta-cell">
+        <div class="cover-meta-label">Public GitHub Repository</div>
+        <div class="cover-meta-value">
+          <a href="https://github.com/shyam757/arogyavani-wispr-flow">https://github.com/shyam757/arogyavani-wispr-flow</a>
+        </div>
+        <div class="cover-meta-sub">Full source, 14 clinical engine tests &amp; Dockerfile</div>
+      </div>
+      <div class="cover-meta-cell">
+        <div class="cover-meta-label">Live Deployed Prototype</div>
+        <div class="cover-meta-value">
+          <a href="https://arogyavani-wispr-flow.vercel.app">https://arogyavani-wispr-flow.vercel.app</a>
+        </div>
+        <div class="cover-meta-sub">24/7 HTTPS live build with no-mic streaming scenarios</div>
+      </div>
+      <div class="cover-meta-cell">
+        <div class="cover-meta-label">One-Command Docker Startup</div>
+        <div class="cover-meta-value">docker compose up --build</div>
+        <div class="cover-meta-sub">Port 3000:3000 · Zero API keys or .env file required</div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE 2: PROBLEM & SOLUTION                                           -->
+  <!-- ===================================================================== -->
+  <section class="slide">
+    <header class="slide-header">
+      <div class="slide-header-top">
+        <span class="section-kicker">01 · Problem &amp; Solution</span>
+        <span class="slide-num">SLIDE 02 / 06</span>
+      </div>
+      <h2 class="slide-title">Who Has the Problem at the Doorstep — and How ArogyaVani Solves It in 12 Seconds</h2>
+    </header>
+
+    <div class="slide-body">
+      <div class="two-col-grid">
+        <!-- Left Column: Problem -->
+        <div class="clinical-card">
+          <div>
+            <div class="card-header-brick">The Frontline Doorstep Reality</div>
+            <ul class="bullet-list">
+              <li>
+                <strong>26,400+ ASHA workers and palliative care nurses in Kerala</strong> walk to <strong>25–40 households every day</strong> measuring Blood Pressure, Blood Sugar (RBS/FBS), SpO2, chronic NCD medication adherence, and red-flag symptoms.
+              </li>
+              <li>
+                Standing outdoors holding a BP cuff, glucometer kit, register bag, and umbrella in harsh sunlight or monsoon rain, tapping through <strong>10+ tiny mobile dropdowns and text inputs</strong> and typing mixed Malayalam symptoms + English drug names into state portals (<em>Shaili / eHealth</em>) takes <strong>~3 minutes per house</strong>.
+              </li>
+            </ul>
+          </div>
+
+          <div class="callout-brick">
+            <div class="callout-brick-title">Where Current Digital Health Workflows Break</div>
+            <p>
+              To survive field visits, workers scribble hurriedly in a paper notebook at the doorstep and spend <strong>90–120 minutes every night</strong> re-typing 30+ rows into the portal—causing <strong>number transcription errors</strong>, <strong>omitted symptom and adherence notes</strong>, and <strong>24–72 hour delays</strong> in referring high-risk patients to the PHC Medical Officer.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column: Solution -->
+        <div class="clinical-card">
+          <div>
+            <div class="card-header-pine">How ArogyaVani Solves It (12 Seconds at the Gate)</div>
+            <p style="font-size: 13.3px; line-height: 1.44; color: var(--ink-body);">
+              While walking from the verandah to the gate, the ASHA worker holds her Wispr Flow hotkey (or taps browser mic) and speaks <strong>one natural 12-second Malayalam–English ("Manglish") summary</strong>:
+            </p>
+
+            <div class="utterance-box">
+              <div class="utterance-label">Spoken Doorstep Utterance (Malayalam + English Code-Switched)</div>
+              <div class="utterance-quote">
+                "Raghavan, BP 164 by 98, random sugar 242, moonu divasamaayi Telma 40 kazhikkunnilla, thala karakkam undu."
+              </div>
+            </div>
+
+            <table class="slot-mini-table">
+              <thead>
+                <tr>
+                  <th>Patient</th>
+                  <th>BP (mmHg)</th>
+                  <th>Glucose</th>
+                  <th>Medication &amp; Adherence</th>
+                  <th>Symptom &amp; Triage</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">#112 Raghavan</td>
+                  <td class="mono"><strong>164 / 98</strong></td>
+                  <td class="mono"><strong>242</strong> RBS</td>
+                  <td>Telmisartan 40mg · <strong>Stopped (3d)</strong></td>
+                  <td>Dizziness · <strong>48h / Urgent PHC</strong></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <ul class="bullet-list" style="gap: 7px;">
+              <li>
+                <strong>Simultaneous 6-Slot Extraction &amp; Corrections:</strong> Resolves mid-sentence self-corrections (<em>"150 alla 128"</em>) and follow-up voice edits without touching the keyboard.
+              </li>
+              <li>
+                <strong>Safety Lock &amp; Bilingual Female Readback:</strong> Blocks impossible misheard vitals (<em>"sugar 24"</em>), flags <strong>Urgent PHC Referrals</strong> immediately, and reads back the verified chart in <strong>both English and Malayalam</strong> (Indian female nurse voice).
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span>ArogyaVani · Voice-First Malayalam–English Clinical Intake</span>
+      <span class="mono">github.com/shyam757/arogyavani-wispr-flow</span>
+    </footer>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE 3: WHO IT IS FOR & ADDRESSABLE MARKET                           -->
+  <!-- ===================================================================== -->
+  <section class="slide">
+    <header class="slide-header">
+      <div class="slide-header-top">
+        <span class="section-kicker">02 · Target Users &amp; Addressable Market</span>
+        <span class="slide-num">SLIDE 03 / 06</span>
+      </div>
+      <h2 class="slide-title">Built for Kerala's Shaili &amp; Palliative Network — Architected for 1.04M+ ASHAs Across India</h2>
+    </header>
+
+    <div class="slide-body">
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th style="width: 24%;">Market Tier</th>
+            <th style="width: 39%;">Target Frontline Cohort &amp; Active Footprint</th>
+            <th style="width: 37%;">Quantified Operational &amp; Clinical Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="tier-badge">Tier 01 · Beachhead</span>
+              <div class="cell-title">Kerala Primary Care &amp; Palliative Network</div>
+            </td>
+            <td>
+              <strong>26,400+ ASHA workers</strong> across <strong>941 Grama Panchayats &amp; 93 Municipalities</strong> executing Kerala's <em>Shaili</em> population-based NCD screening, alongside <strong>1,200+ Community Palliative Care units</strong> and Junior Public Health Nurses (JPHNs) conducting bedridden home visits.
+            </td>
+            <td>
+              Eliminates double data entry (paper notebook → night portal typing), saving <strong>~1.5 hours per worker per day</strong> — unlocking <strong>~1.2 Crore frontline work-hours annually</strong> in Kerala alone while standardizing drug &amp; symptom capture.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="tier-badge">Tier 02 · Bharat Scale</span>
+              <div class="cell-title">National Public Health (NHM &amp; NPCDCS)</div>
+            </td>
+            <td>
+              <strong>10.4 Lakh+ (1.04 Million+) ASHA workers</strong> and <strong>2.5 Lakh+ ANMs</strong> operating across <strong>3.5 Lakh+ Ayushman Arogya Mandirs / Sub-Centres</strong> screening <strong>200+ Million rural and semi-urban adults</strong> for Hypertension &amp; Type 2 Diabetes.
+            </td>
+            <td>
+              Identical deterministic code-switched clinical grammar (Regional Vernacular + English medical/brand nouns) extends modularly to <strong>Hindi, Tamil, Kannada, Telugu, and Bengali</strong> formularies with zero cloud LLM per-visit cost.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="tier-badge">Tier 03 · Secondary</span>
+              <div class="cell-title">PHC Medical Officers &amp; Chronic Patients</div>
+            </td>
+            <td>
+              <strong>Family Health Centre (FHC / PHC) Medical Officers</strong> reviewing high-burden NCD registers and <strong>elderly chronic-disease / post-stroke palliative patients</strong> monitored at home.
+            </td>
+            <td>
+              Medical Officers receive <strong>same-day, triage-ranked red-flag alerts</strong> (uncontrolled Stage 2 BP + stopped Telmisartan + chest pain/dyspnea) instead of raw spreadsheets days later, preventing avoidable stroke and cardiac admissions.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="impact-strip">
+        <div class="impact-cell">
+          <div class="impact-num">26,400+</div>
+          <div class="impact-caption">Kerala ASHAs &amp; 1,200+ palliative home-care units (Beachhead)</div>
+        </div>
+        <div class="impact-cell">
+          <div class="impact-num">~1.2 Crore hrs</div>
+          <div class="impact-caption">Annual frontline clerical re-typing hours saved across Kerala</div>
+        </div>
+        <div class="impact-cell">
+          <div class="impact-num">10.4 Lakh+</div>
+          <div class="impact-caption">ASHA workers nationwide + 2.5 Lakh+ ANMs under NHM</div>
+        </div>
+        <div class="impact-cell">
+          <div class="impact-num">200M+ Adults</div>
+          <div class="impact-caption">Target NPCDCS Hypertension &amp; Diabetes screening cohort</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span>ArogyaVani · Target Users &amp; Addressable Public Health Market</span>
+      <span class="mono">arogyavani-wispr-flow.vercel.app</span>
+    </footer>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE 4: PRODUCT ARCHITECTURE & CLINICAL SAFETY GUARDRAILS            -->
+  <!-- ===================================================================== -->
+  <section class="slide">
+    <header class="slide-header">
+      <div class="slide-header-top">
+        <span class="section-kicker">03 · Product Architecture &amp; Clinical Safety Guardrails</span>
+        <span class="slide-num">SLIDE 04 / 06</span>
+      </div>
+      <h2 class="slide-title">Why Raw Voice Dictation Fails in Healthcare — and Our 4-Layer Safety Architecture</h2>
+    </header>
+
+    <div class="slide-body">
+      <div class="four-col-grid">
+        <!-- Col 1 -->
+        <div class="arch-col">
+          <div class="arch-col-head">
+            <div class="arch-step">Layer 01 · Phonetics</div>
+            <div class="arch-title">Colloquial Manglish &amp; Homophone Normalizer</div>
+          </div>
+          <div class="arch-body">
+            <p>
+              Recovers real-world ASR mishearings of Kerala English/Malayalam speech using phonetic skeletons, trigram Dice + Levenshtein matching (&ge; 0.72), and context-aware negation.
+            </p>
+            <div class="code-mapping-box">
+              "baby / VP 164/98" → BP 164/98<br />
+              "Thelma / tell ma" → Telmisartan<br />
+              "kalikunilla" → Stopped<br />
+              "thala karakkam" → Dizziness<br />
+              "kaalil neeru" → Pedal Edema<br />
+              "nenju vedana illa" → Negated
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 2 -->
+        <div class="arch-col">
+          <div class="arch-col-head">
+            <div class="arch-step">Layer 02 · State Resolution</div>
+            <div class="arch-title">Chronological "Last-Mention-Wins" Edits</div>
+          </div>
+          <div class="arch-body">
+            <p>
+              Scans every vital, drug, and symptom chronologically across the full transcript so workers can self-correct mid-breath or append updates without touching the screen.
+            </p>
+            <div class="code-mapping-box">
+              "BP 150 alla 128/82"<br />
+              → <span class="strike">150</span> <strong>128 / 82 mmHg</strong><br /><br />
+              "sorry sugar is 142"<br />
+              → <span class="strike">242</span> <strong>142 mg/dL</strong><br />
+              (Preserves full audit trail)
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 3 -->
+        <div class="arch-col arch-col-guardrail">
+          <div class="arch-col-head">
+            <div class="arch-step">Layer 03 · Patient Safety</div>
+            <div class="arch-title">Hard Physiological Bounds Lock (block_save)</div>
+          </div>
+          <div class="arch-body">
+            <p>
+              Speech-to-text routinely drops trailing digits (hearing <em>"sugar 24"</em> instead of <em>"240"</em>). Hard physiological bounds lock record saving until verified by voice or inline tap.
+            </p>
+            <div class="guardrail-box">
+              Sys BP: 60–260 (&gt; Dia 40–160)<br />
+              Glucose: 30–600 mg/dL<br />
+              SpO2: 50–100% | Pulse: 30–220<br />
+              ─────────────────────<br />
+              "sugar 24" → SAVE LOCKED
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 4 -->
+        <div class="arch-col">
+          <div class="arch-col-head">
+            <div class="arch-step">Layer 04 · Closed Loop</div>
+            <div class="arch-title">Bilingual Readback, Offline Sync &amp; Shaili</div>
+          </div>
+          <div class="arch-body">
+            <p>
+              Closes the clinical safety loop eyes-free at the doorstep, queues visits in zero-signal rural wards, and outputs state-portal-ready data immediately.
+            </p>
+            <div class="code-mapping-box">
+              ▪ EN + ML Female Voice Readback<br />
+              ▪ WHO / NPCDCS 4-Tier Triage<br />
+              ▪ Rural Offline Queue (Auto-Sync)<br />
+              ▪ 1-Tap JPHN / Shaili Text Copy<br />
+              ▪ Shaili-Matched CSV &amp; FHIR JSON
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-generic-fails">
+        <strong>Why Generic Dictation Tools Fail Here:</strong> Pasting raw speech into a notes box leaves unstructured prose, silently accepts dangerous ASR dropped digits (<em>"BP 16/90"</em>, <em>"sugar 24"</em>), keeps discarded numbers before <em>"alla"</em>, and cannot compute NPCDCS referral triage offline.
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span>ArogyaVani · Deterministic Clinical NLP, Guardrails &amp; Bilingual Verification</span>
+      <span class="mono">14/14 Automated Clinical Regression Suites Passing</span>
+    </footer>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE 5: DOWNSTREAM DEPENDENCIES, COST RISKS & FAILOVER PLAN          -->
+  <!-- ===================================================================== -->
+  <section class="slide">
+    <header class="slide-header">
+      <div class="slide-header-top">
+        <span class="section-kicker">04 · Downstream Dependencies, Cost Risks &amp; Resilience</span>
+        <span class="slide-num">SLIDE 05 / 06</span>
+      </div>
+      <h2 class="slide-title">What ArogyaVani Depends On — and How Every Layer Fails Safe at Public-Health Scale</h2>
+    </header>
+
+    <div class="slide-body">
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th style="width: 24%;">Dependency Layer</th>
+            <th style="width: 24%;">Role in ArogyaVani</th>
+            <th style="width: 23%;">Cost / Availability Risk</th>
+            <th style="width: 29%;">Engineered Failover Plan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="cell-title">1. Wispr Flow</div>
+              <div style="font-size: 11.5px; color: var(--ink-muted); margin-top: 2px;">Desktop/Mobile OS Dictation + 16kHz WAV Cloud API</div>
+            </td>
+            <td>
+              Primary low-latency multilingual speech-to-text at the cursor + 1-click exportable PHC formulary &amp; Manglish personal dictionary.
+            </td>
+            <td>
+              Paid cloud API tier limits, unset server key, or rural ward dead zones without mobile data connectivity.
+            </td>
+            <td>
+              <strong>Zero-key OS cursor mode</strong> works with zero server API keys; when offline or unsubscribed, falls back seamlessly to on-device browser/OS voice typing or self-hosted <strong>AI4Bharat IndicWhisper / Bhashini ASR</strong>.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="cell-title">2. Deterministic Local Clinical NLP Engine</div>
+              <div style="font-size: 11.5px; color: var(--ink-muted); margin-top: 2px;">In-Process TypeScript Parser &amp; Guardrails</div>
+            </td>
+            <td>
+              Extracts vitals, Malayalam spoken numbers, medications, symptoms, <em>"alla"</em> corrections, bounds locks, and WHO/NPCDCS triage.
+            </td>
+            <td>
+              <strong>₹0 marginal cost and 0% external downtime risk</strong> — executes 100% locally inside the client/container with &lt;5 ms latency.
+            </td>
+            <td>
+              <strong>Eliminates the #1 failure mode of AI health wrappers:</strong> per-token cloud LLM cost explosion and network timeouts across 10M+ daily public-health home visits.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="cell-title">3. Bilingual TTS Readback</div>
+              <div style="font-size: 11.5px; color: var(--ink-muted); margin-top: 2px;">Web Speech (en-IN / ml-IN) + Neural Stream</div>
+            </td>
+            <td>
+              Speaks verified vitals, drug adherence, and referral actions sequentially in English and Malayalam (Indian female voice).
+            </td>
+            <td>
+              Missing native <span class="mono">ml-IN</span> OS voice pack on standard Windows/desktop machines or complete offline operation.
+            </td>
+            <td>
+              3-tier audio cascade: native OS <span class="mono">ml-IN</span> voice → zero-key server neural TTS stream when online → syllable-spaced phonetic Manglish on local <span class="mono">en-IN</span> female voice when offline (never silent).
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="cell-title">4. Optional Cloud LLM</div>
+              <div style="font-size: 11.5px; color: var(--ink-muted); margin-top: 2px;"><span class="mono">GEMINI_API_KEY</span> (Strictly Optional)</div>
+            </td>
+            <td>
+              Optional secondary enrichment for unusual free-form clinical narrative outside standard NCD templates.
+            </td>
+            <td>
+              API rate limits, network latency, recurring token cost, or unset environment credentials.
+            </td>
+            <td>
+              Strictly non-blocking: container boots and runs <strong>100% of intake, guardrails, triage, and readback without the key</strong>, surfacing a clean <em>"key not set"</em> system status.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="slide-footer">
+      <span>ArogyaVani · Zero-Key Resilience &amp; Unit Economics</span>
+      <span class="mono">Marginal Compute Cost per Doorstep Visit: ₹0.00</span>
+    </footer>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE 6: LAUNCH PLAN — ROLLOUT & GO-TO-MARKET STRATEGY                -->
+  <!-- ===================================================================== -->
+  <section class="slide">
+    <header class="slide-header">
+      <div class="slide-header-top">
+        <span class="section-kicker">05 · Launch Plan &amp; Go-To-Market Strategy</span>
+        <span class="slide-num">SLIDE 06 / 06</span>
+      </div>
+      <h2 class="slide-title">Bottom-Up Frontline Wedge Today — Institutional NHM &amp; eHealth Integration Tomorrow</h2>
+    </header>
+
+    <div class="slide-body">
+      <div class="three-phase-grid">
+        <!-- Phase 1 -->
+        <div class="phase-card">
+          <div class="phase-top">
+            <div class="phase-window">Phase 01 · Weeks 1–3</div>
+            <div class="phase-name">Hyperlocal FHC &amp; Palliative Pilot</div>
+            <div class="phase-scale">Target: First 15 Frontline Users (1 FHC)</div>
+          </div>
+          <div class="phase-content">
+            <ul class="bullet-list">
+              <li>
+                Deploy as a <strong>zero-install Progressive Web App (PWA)</strong> shared via WhatsApp link with <strong>15 ASHA workers and community palliative nurses at 1 Family Health Centre (FHC) in Thrissur / Ernakulam, Kerala</strong>.
+              </li>
+              <li>
+                Pre-load Ward household NCD registers and 1-click Wispr Flow PHC Personal Dictionary during a 20-minute Saturday cluster onboarding session.
+              </li>
+              <li>
+                Measure baseline vs. voice-first doorstep completion time, ASR homophone hit rate, and same-day high-risk BP/glucose referrals escalated by 1:00 PM.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="phase-card">
+          <div class="phase-top">
+            <div class="phase-window">Phase 02 · Months 2–3</div>
+            <div class="phase-name">Block &amp; District Cluster Expansion</div>
+            <div class="phase-scale">Target: 500+ ASHAs &amp; Palliative Volunteers</div>
+          </div>
+          <div class="phase-content">
+            <ul class="bullet-list">
+              <li>
+                Expand our phonetic lexicon across <strong>Malabar, Central Kerala, and Travancore</strong> dialect variations using anonymized Phase 1 mishearing logs.
+              </li>
+              <li>
+                Distribute organically through monthly <strong>ASHA Sector / Block PHC review meetings</strong>, palliative care NGOs (Pain &amp; Palliative Care Society networks), and <strong>Kudumbashree</strong> health volunteer groups.
+              </li>
+              <li>
+                Introduce supervisor ward summary sheets so JPHNs can review all urgent and stockout households across a panchayat in under 5 minutes.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="phase-card">
+          <div class="phase-top">
+            <div class="phase-window">Phase 03 · Months 4–6</div>
+            <div class="phase-name">Institutional NHM / eHealth Rollout</div>
+            <div class="phase-scale">Target: State-Wide Shaili &amp; Pan-India NPCDCS</div>
+          </div>
+          <div class="phase-content">
+            <ul class="bullet-list">
+              <li>
+                Present audited pilot outcomes (frontline hours saved + early hypertensive/glycemic crises caught) to <strong>eHealth Kerala and National Health Mission (NHM)</strong>.
+              </li>
+              <li>
+                Integrate ArogyaVani's <strong>ABDM / FHIR-ready JSON output</strong> directly as an official voice-input SDK layer inside state portals (<em>Shaili</em>, CPHC NCD app).
+              </li>
+              <li>
+                Launch regional formulary &amp; numeral packs for <strong>Hindi, Tamil, and Kannada</strong> to serve Ayushman Arogya Mandirs nationwide.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="day1-wedge-banner">
+        <div class="day1-tag">Day-1 Adoption Wedge</div>
+        <p>
+          <strong>Zero Government API Approval Needed to Start:</strong> ASHAs adopt ArogyaVani on Day 1 <em>in place of their paper pocket notebook</em> during morning rounds, send instant <strong>1-tap WhatsApp/JPHN red-flag summaries</strong> at 1:00 PM, and export verified <em>Shaili</em>-ordered CSV/text—delivering immediate personal time savings before state backend integration.
+        </p>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span>ArogyaVani (ആരോഗ്യവാണി) · Scaler × Wispr Flow Hackathon · Track 02: Healthcare</span>
+      <span class="mono">github.com/shyam757/arogyavani-wispr-flow · arogyavani-wispr-flow.vercel.app</span>
+    </footer>
+  </section>
+
+</body>
+</html>
